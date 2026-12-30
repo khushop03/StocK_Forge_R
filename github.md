@@ -1,5 +1,7 @@
 # GitHub & Branching Workflow
 
+**Repository:** `https://github.com/khushop03/StocK_Forge_R.git`
+
 This repository uses a **3-tier branching structure** for a 2-person team (**Khush** & **Rajvi**), keeping `main` strictly for verified, production-ready code.
 
 ---
@@ -25,14 +27,12 @@ main                            ← Production-ready, verified code only (protec
 
 ## 2. One-Time GitHub Setup
 
-If `main` is not yet pushed or set as the default branch on GitHub:
-
-1. Push `main` to origin:
-   ```bash
-   git push -u origin main
+1. Ensure `workflow` scope is enabled (required for `.github/workflows/ci.yml`):
+   ```powershell
+   gh auth refresh -s workflow
    ```
 2. On GitHub (**Settings → Branches**):
-   - Set **`main`** as the default branch (if currently `master`).
+   - Set **`main`** as the default branch.
    - Add **Branch Protection Rules** for `main` (and optionally `dev`):
      - Require a Pull Request before merging.
      - Require at least **1 approval** before merging.
@@ -43,12 +43,20 @@ If `main` is not yet pushed or set as the default branch on GitHub:
 ## 3. Daily Workflow (Features & Fixes)
 
 ### Step 1: Sync `dev` and create your task branch
-```bash
+
+**For Khush:**
+```powershell
 git checkout dev
 git pull origin dev
-git checkout -b khush/feature/your-task-name
+git checkout -b khush/feature/<task-name>   # or khush/fix/<bug-name>
 ```
-*(Use `khush/fix/your-bug-name` for bug fixes, or `rajvi/feature/...` / `rajvi/fix/...` for Rajvi.)*
+
+**For Rajvi:**
+```powershell
+git checkout dev
+git pull origin dev
+git checkout -b rajvi/feature/<task-name>   # or rajvi/fix/<bug-name>
+```
 
 ### Step 2: Work and commit
 ```bash
